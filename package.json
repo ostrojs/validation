@@ -1,6 +1,6 @@
 {
   "name": "@ostro/validation",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "Validation module for OstroJS",
   "main": "validationManager.js",
   "types": ".typed/validationManager.d.ts",
