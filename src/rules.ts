@@ -467,6 +467,17 @@ const rules: Record<string, (this: Rule, ...args: any[]) => any> = {
         return (/^[0-9a-f]+$/i).test(val);
     },
 
+    /**
+     * uuid method.
+     *
+     * @param val - The value to test
+     * @returns Whether value is an RFC 4122 UUID string (versions 1 to 5)
+     */
+    uuid(this: Rule, val: any): boolean {
+        return typeof val === 'string'
+            && (/^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i).test(val);
+    },
+
     file(this: Rule, val: any): boolean {
         return isFile(val);
     },
@@ -502,8 +513,22 @@ const rules: Record<string, (this: Rule, ...args: any[]) => any> = {
         }
     },
 
+    /**
+     * json method.
+     *
+     * @param val - The value to test
+     * @returns Whether value is a valid JSON string
+     */
     json(this: Rule, val: any): boolean {
-        return typeof val === 'object' && !Array.isArray(val);
+        if (typeof val !== 'string') {
+            return false;
+        }
+        try {
+            JSON.parse(val);
+            return true;
+        } catch {
+            return false;
+        }
     },
 
     /**
