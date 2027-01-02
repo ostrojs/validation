@@ -513,8 +513,22 @@ const rules: Record<string, (this: Rule, ...args: any[]) => any> = {
         }
     },
 
+    /**
+     * json method.
+     *
+     * @param val - The value to test
+     * @returns Whether value is a valid JSON string
+     */
     json(this: Rule, val: any): boolean {
-        return typeof val === 'object' && !Array.isArray(val);
+        if (typeof val !== 'string') {
+            return false;
+        }
+        try {
+            JSON.parse(val);
+            return true;
+        } catch {
+            return false;
+        }
     },
 
     /**
